@@ -43,10 +43,24 @@
     frame = 0;
     if (!host.isConnected) return;
     const {width, height} = host.getBoundingClientRect();
-    const x = pointerX + width + 16 < innerWidth ? pointerX + 14 : pointerX - width - 10;
-    const y = pointerY + height + 20 < innerHeight ? pointerY + 18 : pointerY - height - 10;
-    host.style.setProperty("left", Math.max(4, x) + "px", "important");
-    host.style.setProperty("top", Math.max(4, y) + "px", "important");
+    const margin = 8;
+    const gap = 32;                                         // Freiraum zwischen Mauszeiger und Bewertung.
+    const viewportWidth = document.documentElement.clientWidth || innerWidth;
+    const maxX = Math.max(margin, viewportWidth - width - margin);
+    const maxY = Math.max(margin, innerHeight - height - margin);
+    const farX = pointerX < viewportWidth / 2 ? maxX : margin;
+    let x = pointerX - width - gap;
+    let y = pointerY - height - gap;
+    if (x < margin) x = pointerX + gap;
+    if (y < margin) {
+      x = farX;                                             // Am oberen Rand diagonal nach unten ausweichen.
+      y = maxY - Math.min(56, innerHeight / 8);             // Platz für die Linkadresse am Fensterrand lassen.
+    } else if (innerHeight - pointerY < Math.min(144, innerHeight / 3)) {
+      x = farX;                                             // Randnahe Linkhinweise können nach oben aufklappen.
+      y = margin;
+    }
+    host.style.setProperty("left", Math.max(margin, Math.min(x, maxX)) + "px", "important");
+    host.style.setProperty("top", Math.max(margin, Math.min(y, maxY)) + "px", "important");
   }
 
   function show(text, extra = "", rated = false) {
@@ -140,6 +154,7 @@
     if (document.hidden) clear();
   }, listeners);
   window.addEventListener("blur", clear, listeners);
+  window.addEventListener("resize", move, listeners);
   window.addEventListener("pagehide", clear, listeners);
   window.addEventListener("pageshow", async event => {
     if (event.persisted) {

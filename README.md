@@ -23,4 +23,6 @@ Information courtesy of IMDb (https://www.imdb.com). Used with permission.
 
 ## Versionen
 
+**v1.0.1** · Die Bewertung erscheint mit 32 Pixeln Abstand oberhalb des Mauszeigers. An den Fensterrändern weicht sie diagonal aus und hält Platz für die Linkadresse frei.
+
 **v1.0.0** · Erste Fassung mit Titelerkennung, IMDb-Bewertung und Anzeige neben dem Mauszeiger.

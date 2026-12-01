@@ -1,4 +1,4 @@
-FILMBEWERTUNG AM MAUSZEIGER · Version 1.0.0
+FILMBEWERTUNG AM MAUSZEIGER · Version 1.0.1
 
 Einrichtung in Microsoft Edge
 
@@ -9,12 +9,21 @@ Einrichtung in Microsoft Edge
 4. Im Menü „Erweiterungen“ neben „Filmbewertung am Mauszeiger“ das Symbol
    in der Symbolleiste einblenden. Es zeigt einen Stern in einer Sprechblase.
 
+Vorhandene Installation aktualisieren
+
+Den Inhalt des neuen Ordners „Filmbewertung“ in den bereits von Edge
+geladenen Erweiterungsordner kopieren und die Dateien ersetzen. Unter
+edge://extensions bei „Filmbewertung am Mauszeiger“ auf „Neu laden“ klicken.
+Die geöffnete Forenseite aktualisieren und die Erweiterung dort einschalten.
+
 Verwendung
 
 Eine Forenseite wie myGully öffnen und auf den Stern klicken. „AN“ zeigt,
 dass die Suche im aktuellen Tab eingeschaltet ist. Den Zeiger kurz auf dem
-Filmlink lassen. Neben dem Zeiger erscheint „Suchen …“, danach die Bewertung
-mit Filmtitel und Jahr. Ein zweiter Klick schaltet die Suche aus. Beim Blättern
+Filmlink lassen. Oberhalb des Zeigers erscheint „Suchen …“, danach die Bewertung
+mit Filmtitel und Jahr. Fehlt oben Platz, erscheint die Anzeige auf der anderen
+Fensterseite weiter unten. Bei Links nahe dem unteren Rand wechselt sie in die
+weiter entfernte obere Ecke. Ein zweiter Klick schaltet die Suche aus. Beim Blättern
 auf derselben Website im selben Tab bleibt sie aktiv. In einem neuen Tab
 oder nach einem Wechsel auf eine andere Website erneut einschalten.
 

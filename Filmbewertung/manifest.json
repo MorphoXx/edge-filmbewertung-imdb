@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Filmbewertung am Mauszeiger",
+  "version": "1.0.0",
+  "description": "Erkennt Filmtitel in Links und zeigt die IMDb-Bewertung am Mauszeiger. Per Klick im aktuellen Tab ein- und ausschalten.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.wikidata.org/*", "https://datasets.imdbws.com/*"],
+  "background": {"service_worker": "hintergrund.js"},
+  "action": {
+    "default_title": "Filmbewertung in diesem Tab einschalten",
+    "default_icon": {"16": "symbol16.png", "32": "symbol32.png", "48": "symbol48.png"}
+  },
+  "icons": {"16": "symbol16.png", "32": "symbol32.png", "48": "symbol48.png", "128": "symbol128.png"}
+}

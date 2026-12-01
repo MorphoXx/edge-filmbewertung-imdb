@@ -1,0 +1,62 @@
+FILMBEWERTUNG AM MAUSZEIGER · Version 1.0.0
+
+Einrichtung in Microsoft Edge
+
+1. Die ZIP-Datei vollständig in einen dauerhaften Ordner entpacken.
+2. In Edge die Adresse edge://extensions öffnen und den Entwicklermodus einschalten.
+3. „Entpackte Erweiterung laden“ bzw. „Entpackt laden“ wählen. Den Ordner
+   „Filmbewertung“ auswählen, in dem die Datei manifest.json liegt.
+4. Im Menü „Erweiterungen“ neben „Filmbewertung am Mauszeiger“ das Symbol
+   in der Symbolleiste einblenden. Es zeigt einen Stern in einer Sprechblase.
+
+Verwendung
+
+Eine Forenseite wie myGully öffnen und auf den Stern klicken. „AN“ zeigt,
+dass die Suche im aktuellen Tab eingeschaltet ist. Den Zeiger kurz auf dem
+Filmlink lassen. Neben dem Zeiger erscheint „Suchen …“, danach die Bewertung
+mit Filmtitel und Jahr. Ein zweiter Klick schaltet die Suche aus. Beim Blättern
+auf derselben Website im selben Tab bleibt sie aktiv. In einem neuen Tab
+oder nach einem Wechsel auf eine andere Website erneut einschalten.
+
+Zum Ausprobieren eignen sich Links mit diesen sichtbaren Texten:
+  Dune.Part.Two.2024.German.DL.1080p.BluRay
+  Die Verurteilten (1994)
+  1917.2019.German.1080p
+Auch bei einem direkten Link auf eine IMDb-Titelseite genügt das Überfahren.
+In diesem Fall erscheint die eindeutige IMDb-ID unter der Bewertung.
+
+Wie die Suche arbeitet
+
+Die Erweiterung liest den sichtbaren Text eines Links. Bei Bildlinks kann
+sie die vorhandene Beschriftung verwenden. Sie entfernt übliche Angaben
+zu Sprache, Bildauflösung oder Videocodec. Der bereinigte Titel wird bei
+Wikidata gesucht und mit deutschen und englischen Namen, Alternativtiteln
+und bekannten Originaltiteln verglichen. Eine erkannte Jahresangabe dient
+zum Abgleich mit dem ersten belegten Erscheinungsjahr. Gleichnamige Filme
+werden mit ihrem Jahr angezeigt, falls die Suche sie nicht unterscheiden kann.
+Reine Navigationslinks und typische Serienkennzeichnungen werden übersprungen.
+Individuelle Abkürzungen, abweichende deutsche Startjahre und fehlende
+Wikidata-Einträge können zu „Kein eindeutiger Filmtreffer“ führen.
+
+Für den ersten eindeutigen Treffer lädt Edge die öffentliche Bewertungsdatei
+von IMDb. Das kann einige Sekunden dauern. Weitere Treffer verwenden die lokal
+gespeicherten Bewertungen. Bei der ersten Nutzung nach 24 Stunden versucht
+die Erweiterung eine Aktualisierung. Bei vorübergehendem Ausfall wird der
+letzte verfügbare Stand mit Abrufdatum angezeigt. Eine fehlende Bewertung
+und eine fehlgeschlagene Verbindung haben eigene Meldungen.
+
+Die Zielseite eines überfahrenen Links wird durch die Erweiterung nicht geöffnet.
+Wikidata erhält für die Titelsuche den bereinigten Suchbegriff. Der Abruf der
+IMDb-Datei enthält weder den Suchbegriff noch eine Forumsadresse. Beide
+Anfragen erfolgen ohne Cookies und ohne Verweis auf die besuchte Seite.
+
+Datenquellen für die persönliche, nichtkommerzielle Nutzung
+
+Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+IMDb-Bewertungen: https://datasets.imdbws.com/title.ratings.tsv.gz
+Dokumentation: https://developer.imdb.com/non-commercial-datasets/
+Filmtitel, Erscheinungsjahre und IMDb-IDs: Wikidata (https://www.wikidata.org/).
+
+Die ZIP-Datei enthält die Erweiterung mit ihrem lesbaren JavaScript-Quellcode.
+Ein API-Schlüssel, ein zusätzliches Programm oder ein eigener Server ist für
+den Betrieb nicht erforderlich.

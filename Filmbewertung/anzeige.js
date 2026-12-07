@@ -48,17 +48,12 @@
     const viewportWidth = document.documentElement.clientWidth || innerWidth;
     const maxX = Math.max(margin, viewportWidth - width - margin);
     const maxY = Math.max(margin, innerHeight - height - margin);
-    const farX = pointerX < viewportWidth / 2 ? maxX : margin;
-    let x = pointerX - width - gap;
-    let y = pointerY - height - gap;
-    if (x < margin) x = pointerX + gap;
-    if (y < margin) {
-      x = farX;                                             // Am oberen Rand diagonal nach unten ausweichen.
-      y = maxY - Math.min(56, innerHeight / 8);             // Platz für die Linkadresse am Fensterrand lassen.
-    } else if (innerHeight - pointerY < Math.min(144, innerHeight / 3)) {
-      x = farX;                                             // Randnahe Linkhinweise können nach oben aufklappen.
-      y = margin;
-    }
+    const x = pointerX - 16;                                // Textanfang nahe am Link halten, auch wenn sich die Breite ändert.
+    const above = pointerY - gap - height;
+    const below = pointerY + gap;
+    const roomBelow = innerHeight - pointerY;
+    const useBelow = above < margin && roomBelow > pointerY;
+    const y = useBelow ? below : above;
     host.style.setProperty("left", Math.max(margin, Math.min(x, maxX)) + "px", "important");
     host.style.setProperty("top", Math.max(margin, Math.min(y, maxY)) + "px", "important");
   }

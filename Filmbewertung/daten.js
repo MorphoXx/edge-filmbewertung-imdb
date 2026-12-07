@@ -52,7 +52,7 @@ async function candidates(title, byLabel = false) {
   ids = ids.filter(id => /^Q\d+$/.test(id));
   if (!ids.length) return [];
   const data = await wikidata({
-    action: "wbgetentities", ids: ids.join("|"), props: "labels|aliases|descriptions|claims", languages: "de|en"
+    action: "wbgetentities", ids: ids.join("|"), props: "labels|aliases|descriptions|claims|sitelinks", sitefilter: "dewiki|enwiki", languages: "de|en"
   });
   return Object.values(data.entities || {}).map(Filmtitel.movie).filter(Boolean);
 }
@@ -68,6 +68,16 @@ async function identify(query) {
     if (result.kind === "none") {
       movies = await candidates(query.title, true);
       result = Filmtitel.choose(query, movies);
+    }
+    if (result.kind === "none" && query.year) {
+      const words = query.title.split(/\s+/);
+      if (words.length >= 4) {
+        // Kurze Suchanfragen finden Originaltitel. Geprüft wird immer der vollständige Linktitel.
+        const pieces = new Set([words.slice(-3).join(" "), words.slice(0, 3).join(" ")]);
+        const additional = [];
+        for (const piece of pieces) additional.push(...await candidates(piece));
+        result = Filmtitel.choose(query, additional);
+      }
     }
     if (result.kind === "none" && query.literal) {
       movies = await candidates(query.literal);

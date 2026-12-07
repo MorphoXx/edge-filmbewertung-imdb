@@ -58,6 +58,9 @@ async function candidates(title, byLabel = false) {
 }
 
 async function identify(query) {
+  const known = Filmtitel.knownTitle(query);
+  if (known) return known;
+
   const key = JSON.stringify([query.title.toLowerCase(), query.year, query.literal.toLowerCase()]);
   const saved = matches.get(key);
   if (saved && Date.now() < saved.expires) return saved.result;
